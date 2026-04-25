@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Gideon's Army — Mentorship Programme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #181818;
+    --gold: #C8A44A;
+    --gold-light: #E0BC6E;
+    --gold-dim: rgba(200,164,74,0.15);
+    --cream: #F5F0E6;
+    --muted: #888880;
+    --border: rgba(200,164,74,0.2);
+    --ff-display: 'Cormorant Garamond', serif;
+    --ff-body: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 30%, rgba(200,164,74,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 20% 80%, rgba(200,164,74,0.04) 0%, transparent 60%),
+                linear-gradient(180deg, #0A0A0A 0%, #0D0B08 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,164,74,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,74,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+  }
+  .hero-number {
+    position: absolute; top: 50%; right: 4rem;
+    transform: translateY(-50%);
+    font-family: var(--ff-display);
+    font-size: clamp(10rem, 22vw, 22rem);
+    font-weight: 700; line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(200,164,74,0.08);
+    user-select: none; pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem; margin-bottom: 2rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: 300; line-height: 0.95;
+    letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-h1 em { font-style: italic; color: var(--gold); }
+  .hero-h1 strong { font-weight: 700; display: block; }
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 520px;
+    font-size: 1rem; color: var(--muted); line-height: 1.7;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.45s ease both;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 0.9rem 2rem; border-radius: 2px;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid var(--border); color: var(--cream);
+    padding: 0.9rem 2rem; border-radius: 2px;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2.5rem; border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.6s ease both;
+    flex-wrap: wrap;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 2.8rem; font-weight: 600; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); margin-top: 0.3rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-h2 em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    color: var(--muted); max-width: 540px; line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .about-visual {
+    position: relative; height: 480px;
+  }
+  .about-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+  .about-card.main {
+    inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: linear-gradient(135deg, #181818 0%, #141208 100%);
+    overflow: hidden;
+  }
+  .about-card.main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 20%, rgba(200,164,74,0.12) 0%, transparent 60%);
+  }
+  .about-card-quote {
+    font-family: var(--ff-display);
+    font-size: 1.8rem; font-style: italic;
+    font-weight: 300; line-height: 1.3;
+    color: var(--cream);
+    position: relative; z-index: 1;
+  }
+  .about-card-attr {
+    margin-top: 1.2rem; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); position: relative; z-index: 1;
+  }
+  .about-card.badge {
+    bottom: auto; top: -20px; right: -20px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--gold); border: none;
+  }
+  .badge-num {
+    font-family: var(--ff-display);
+    font-size: 2.4rem; font-weight: 700; color: var(--black); line-height: 1;
+  }
+  .badge-text {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--black);
+    text-align: center; margin-top: 0.2rem;
+  }
+  .about-pillars {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .pillar {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .pillar-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--gold-dim); border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .pillar-title {
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--cream); margin-bottom: 0.2rem;
+  }
+  .pillar-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CURRICULUM ── */
+  #curriculum { border-top: 1px solid var(--border); }
+  .curriculum-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem; gap: 2rem; flex-wrap: wrap;
+  }
+  .months-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .month-block {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .month-block:hover { background: var(--card); }
+  .month-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .month-title {
+    font-family: var(--ff-display);
+    font-size: 1.6rem; font-weight: 600; line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .month-topics { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .month-topics li {
+    font-size: 0.8rem; color: var(--muted); line-height: 1.5;
+    padding-left: 1rem; position: relative;
+  }
+  .month-topics li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--gold); font-size: 0.7rem;
+  }
+
+  /* ── GRADUATES ── */
+  #graduates {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .graduates-intro { margin-bottom: 4rem; }
+  .grad-wall {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 900px; margin: 0 auto 3rem;
+  }
+  .grad-card {
+    background: var(--dark);
+    padding: 2rem 1rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    transition: background 0.2s;
+  }
+  .grad-card:hover { background: var(--card); }
+  .grad-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-display);
+    font-size: 1.2rem; font-weight: 600; color: var(--gold);
+  }
+  .grad-name { font-size: 0.75rem; font-weight: 600; color: var(--cream); text-align: center; }
+  .grad-role { font-size: 0.65rem; color: var(--muted); text-align: center; }
+  .cohort-badge {
+    display: inline-block;
+    background: var(--gold-dim); border: 1px solid var(--border);
+    padding: 0.6rem 1.8rem; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── LMS ── */
+  #lms { border-top: 1px solid var(--border); }
+  .lms-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem;
+  }
+  .lms-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gold-dim); border: 1px solid var(--border);
+    padding: 0.5rem 1rem; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .lms-badge::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .sessions-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+  .session-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .session-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .session-thumb {
+    height: 160px; position: relative;
+    background: linear-gradient(135deg, #1a1710 0%, #0f0d08 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .session-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 60% 40%, rgba(200,164,74,0.15), transparent 70%);
+  }
+  .play-btn {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(200,164,74,0.15);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s, transform 0.2s;
+    position: relative; z-index: 1;
+  }
+  .session-card:hover .play-btn { background: var(--gold); transform: scale(1.1); }
+  .session-duration {
+    position: absolute; bottom: 0.7rem; right: 0.8rem;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--cream); padding: 0.2rem 0.5rem; border-radius: 2px;
+  }
+  .session-meta { padding: 1.2rem 1.4rem 1.4rem; }
+  .session-num {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .session-title {
+    font-size: 0.92rem; font-weight: 600; color: var(--cream);
+    line-height: 1.4; margin-bottom: 0.5rem;
+  }
+  .session-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+  .lms-note {
+    margin-top: 2rem; padding: 1.2rem 1.5rem;
+    background: var(--gold-dim); border-left: 2px solid var(--gold);
+    border-radius: 2px;
+    font-size: 0.82rem; color: var(--muted); line-height: 1.7;
+  }
+  .lms-note strong { color: var(--gold); }
+
+  /* ── WHATSAPP CTA ── */
+  #join {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(135deg, #0f0e0a 0%, #0A0A0A 100%);
+  }
+  .join-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .join-icon { font-size: 3.5rem; margin-bottom: 1.5rem; }
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: #25D366; color: #fff;
+    padding: 1rem 2.5rem; border-radius: 2px;
+    font-size: 0.88rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    margin-top: 2rem;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 0 30px rgba(37,211,102,0.2);
+  }
+  .wa-btn:hover { background: #1ebe5a; transform: translateY(-2px); }
+  .wa-note {
+    margin-top: 1rem; font-size: 0.75rem; color: var(--muted);
+  }
+
+  /* ── APPLY ── */
+  #apply {
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start;
+  }
+  .apply-form {
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .form-input, .form-textarea, .form-select {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--cream); border-radius: 2px;
+    padding: 0.85rem 1rem; font-family: var(--ff-body); font-size: 0.88rem;
+    outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--gold); }
+  .form-textarea { min-height: 130px; resize: vertical; }
+  .form-select option { background: var(--dark); }
+  .submit-btn {
+    background: var(--gold); color: var(--black); border: none;
+    padding: 1rem 2rem; border-radius: 2px;
+    font-family: var(--ff-body); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .apply-info { display: flex; flex-direction: column; gap: 2rem; }
+  .info-block {
+    padding: 1.5rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+  }
+  .info-block-title {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+  }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .info-list li {
+    font-size: 0.85rem; color: var(--muted); padding-left: 1.2rem; position: relative;
+  }
+  .info-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.55rem; top: 0.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 1.2rem; font-weight: 600; color: var(--gold);
+  }
+  .footer-copy { font-size: 0.72rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a {
+    font-size: 0.72rem; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+    width: 90%; max-width: 640px;
+    position: relative;
+    transform: translateY(20px); transition: transform 0.2s;
+  }
+  .modal-overlay.active .modal-box { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.4rem; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--cream); }
+  .modal-title {
+    font-family: var(--ff-display); font-size: 1.5rem;
+    font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .modal-player {
+    background: var(--dark); border: 1px solid var(--border);
+    border-radius: 2px; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.8rem; color: var(--muted);
+    font-size: 0.82rem; text-align: center; padding: 1rem;
+  }
+  .modal-player-icon { font-size: 2.5rem; }
+  .modal-note { font-size: 0.72rem; color: var(--muted); margin-top: 1rem; line-height: 1.6; }
+
+  /* ── BOOK ── */
+  #book {
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+  }
+  .book-cover-wrap {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .book-cover {
+    width: 240px;
+    background: linear-gradient(145deg, #1c1508 0%, #2a1f08 40%, #1a1206 100%);
+    border: 1px solid var(--border);
+    border-radius: 4px 8px 8px 4px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: -6px 6px 0 #0a0a0a, 6px 12px 40px rgba(200,164,74,0.12), 20px 20px 60px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .book-cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 40% 20%, rgba(200,164,74,0.12), transparent 60%);
+  }
+  .book-cover-tag {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .book-cover-title {
+    font-family: var(--ff-display);
+    font-size: 3rem; font-weight: 700; color: var(--cream);
+    line-height: 1; letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+  }
+  .book-cover-sub {
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 1.5rem; position: relative; z-index: 1;
+  }
+  .book-cover-author {
+    margin-top: 2.5rem;
+    font-family: var(--ff-display); font-style: italic;
+    font-size: 1rem; color: var(--gold);
+    position: relative; z-index: 1;
+  }
+  .book-cover-spine {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+    background: linear-gradient(to right, #0f0a03, #2a1f08);
+    border-right: 1px solid rgba(200,164,74,0.15);
+  }
+  .book-badge-wrap {
+    position: absolute; top: -16px; right: -16px;
+    width: 90px; height: 90px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(200,164,74,0.3);
+  }
+  .book-badge-text {
+    font-size: 0.55rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--black); text-align: center; line-height: 1.3;
+  }
+  .book-content {}
+  .book-desc {
+    color: var(--muted); line-height: 1.9; font-size: 0.92rem; margin-bottom: 2rem;
+  }
+  .book-quote {
+    border-left: 2px solid var(--gold);
+    padding: 1rem 1.5rem; margin-bottom: 2rem;
+    font-family: var(--ff-display); font-style: italic;
+    font-size: 1.25rem; font-weight: 300; line-height: 1.5;
+    color: var(--cream);
+    background: var(--gold-dim);
+    border-radius: 0 4px 4px 0;
+  }
+  .book-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-book {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--gold); color: var(--black);
+    padding: 0.85rem 1.8rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-book:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-book-ghost {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--border); color: var(--cream);
+    padding: 0.85rem 1.8rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-book-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── PARTNERSHIPS ── */
+  #partnerships {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .partnerships-intro { max-width: 620px; margin: 0 auto 4rem; }
+  .partner-tiers {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+  .partner-tier {
+    background: var(--dark); padding: 2.5rem 2rem;
+    text-align: left; position: relative;
+    transition: background 0.2s;
+  }
+  .partner-tier:hover { background: var(--card); }
+  .partner-tier.featured {
+    background: var(--card);
+    outline: 1px solid var(--gold);
+    outline-offset: -1px;
+  }
+  .tier-badge {
+    position: absolute; top: -1px; right: 1.5rem;
+    background: var(--gold); color: var(--black);
+    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.7rem;
+    border-radius: 0 0 4px 4px;
+  }
+  .tier-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .tier-name {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .tier-title {
+    font-family: var(--ff-display);
+    font-size: 1.5rem; font-weight: 600; margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .tier-perks { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .tier-perks li {
+    font-size: 0.8rem; color: var(--muted); padding-left: 1.2rem; position: relative;
+  }
+  .tier-perks li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.5rem; top: 0.25rem; }
+  .tier-cta {
+    display: inline-block;
+    border: 1px solid var(--border); color: var(--cream);
+    padding: 0.6rem 1.2rem; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tier-cta:hover { border-color: var(--gold); color: var(--gold); }
+  .partner-tier.featured .tier-cta {
+    background: var(--gold); color: var(--black); border-color: var(--gold);
+  }
+  .partner-tier.featured .tier-cta:hover { background: var(--gold-light); }
+  .partner-note {
+    max-width: 500px; margin: 0 auto;
+    font-size: 0.82rem; color: var(--muted); line-height: 1.8;
+  }
+  .partner-note a { color: var(--gold); text-decoration: none; }
+  .partner-note a:hover { text-decoration: underline; }
+
+  /* ── SUCCESS TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+    background: var(--gold); color: var(--black);
+    padding: 1rem 1.5rem; border-radius: 2px;
+    font-size: 0.82rem; font-weight: 700;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.3s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { height: 300px; }
+    .months-grid { grid-template-columns: 1fr; }
+    .grad-wall { grid-template-columns: repeat(3,1fr); }
+    .sessions-grid { grid-template-columns: 1fr; }
+    #book { grid-template-columns: 1fr; gap: 3rem; }
+    .partner-tiers { grid-template-columns: 1fr; }
+    #apply { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .hero-number { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">The Gideon's <span>Army</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#lms">Sessions</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#partnerships">Partner</a></li>
+    <li><a href="#join">Community</a></li>
+  </ul>
+  <a class="nav-cta" href="#apply">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">GA</div>
+  <div class="hero-tag">⚔ Mentorship Programme · Cohort 2</div>
+  <h1 class="hero-h1">
+    Built for those<br>
+    who <em>refuse</em><br>
+    <strong>to be ordinary.</strong>
+  </h1>
+  <p class="hero-sub">A 3-month closed-door mentorship for ambitious young professionals ready to accelerate their career, sharpen their thinking, and build something that lasts.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#apply">Apply for Cohort 2 →</a>
+    <a class="btn-secondary" href="#lms">▶ Watch Sessions</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Cohort 1 Graduates</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Months · Intensive</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Network Access</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Mentor. Gideon Yusuf</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-card main">
+      <div class="about-card-quote">"An army doesn't just follow — it thinks, leads, and builds what didn't exist before."</div>
+      <div class="about-card-attr">— Gideon Yusuf, Founder</div>
+    </div>
+    <div class="about-card badge">
+      <div class="badge-num">C2</div>
+      <div class="badge-text">Now<br>Recruiting</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-tag">About the Programme</div>
+    <h2 class="section-h2">Not a course.<br>Not a workshop.<br><em>A movement.</em></h2>
+    <p class="section-desc">The Gideon's Army is a selective, closed-door mentorship that runs for 90 days. We don't do surface-level conversations here. Every session is designed to stretch your thinking, challenge your assumptions, and position you for uncommon success.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🧠</div>
+        <div>
+          <div class="pillar-title">Career Architecture</div>
+          <div class="pillar-desc">Craft a deliberate career strategy grounded in your strengths, values, and where the world is going.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌍</div>
+        <div>
+          <div class="pillar-title">African Context & Ambition</div>
+          <div class="pillar-desc">Understand how to build, lead, and succeed in the African professional landscape — with global relevance.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🔗</div>
+        <div>
+          <div class="pillar-title">Community & Accountability</div>
+          <div class="pillar-desc">Join a tight-knit community of peers who will hold you accountable and celebrate your wins.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="curriculum-header">
+    <div>
+      <div class="section-tag">The Programme</div>
+      <h2 class="section-h2">3 months.<br><em>Intentionally</em> structured.</h2>
+    </div>
+    <p class="section-desc">Each month builds on the last — from identity and clarity, through strategy and skill, to execution and launch.</p>
+  </div>
+  <div class="months-grid">
+    <div class="month-block">
+      <div class="month-label">Month 01 · Foundation</div>
+      <div class="month-title">Know<br>Yourself</div>
+      <ul class="month-topics">
+        <li>Identity, values & your unfair advantage</li>
+        <li>Reading your career landscape</li>
+        <li>Personal brand architecture</li>
+        <li>Goal-setting frameworks that actually work</li>
+        <li>Overcoming imposter syndrome</li>
+      </ul>
+    </div>
+    <div class="month-block">
+      <div class="month-label">Month 02 · Strategy</div>
+      <div class="month-title">Build<br>Your Edge</div>
+      <ul class="month-topics">
+        <li>Career positioning & negotiation</li>
+        <li>Professional communication mastery</li>
+        <li>How to build influence without authority</li>
+        <li>Navigating organisations & politics</li>
+        <li>Side income & entrepreneurial thinking</li>
+      </ul>
+    </div>
+    <div class="month-block">
+      <div class="month-label">Month 03 · Execution</div>
+      <div class="month-title">Move<br>& Lead</div>
+      <ul class="month-topics">
+        <li>Leadership in real-world contexts</li>
+        <li>Building your network intentionally</li>
+        <li>Your 90-day post-programme action plan</li>
+        <li>Pitching yourself & your ideas</li>
+        <li>Graduation & alumni community</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GRADUATES -->
+<section id="graduates">
+  <div class="graduates-intro">
+    <div class="section-tag">Cohort 1 · 2024</div>
+    <h2 class="section-h2">They came. They stayed.<br><em>They transformed.</em></h2>
+    <p class="section-desc" style="margin: 0 auto;">Fifteen young professionals who committed to the process — and came out on the other side different.</p>
+  </div>
+  <div class="grad-wall">
+    <div class="grad-card"><div class="grad-avatar">AJ</div><div class="grad-name">Amara Johnson</div><div class="grad-role">Marketing</div></div>
+    <div class="grad-card"><div class="grad-avatar">TO</div><div class="grad-name">Tolu Okonkwo</div><div class="grad-role">Finance</div></div>
+    <div class="grad-card"><div class="grad-avatar">CN</div><div class="grad-name">Chioma Nwosu</div><div class="grad-role">Tech</div></div>
+    <div class="grad-card"><div class="grad-avatar">EA</div><div class="grad-name">Emeka Adeyemi</div><div class="grad-role">Law</div></div>
+    <div class="grad-card"><div class="grad-avatar">FK</div><div class="grad-name">Fatima Kalu</div><div class="grad-role">HR</div></div>
+    <div class="grad-card"><div class="grad-avatar">DB</div><div class="grad-name">David Bello</div><div class="grad-role">Product</div></div>
+    <div class="grad-card"><div class="grad-avatar">SA</div><div class="grad-name">Sade Afolabi</div><div class="grad-role">Consulting</div></div>
+    <div class="grad-card"><div class="grad-avatar">KE</div><div class="grad-name">Kemi Eze</div><div class="grad-role">Healthcare</div></div>
+    <div class="grad-card"><div class="grad-avatar">BI</div><div class="grad-name">Bode Ige</div><div class="grad-role">Engineering</div></div>
+    <div class="grad-card"><div class="grad-avatar">OM</div><div class="grad-name">Ore Martins</div><div class="grad-role">Media</div></div>
+    <div class="grad-card"><div class="grad-avatar">AU</div><div class="grad-name">Ada Uche</div><div class="grad-role">Strategy</div></div>
+    <div class="grad-card"><div class="grad-avatar">TO</div><div class="grad-name">Taiwo Ogunde</div><div class="grad-role">Sales</div></div>
+    <div class="grad-card"><div class="grad-avatar">RC</div><div class="grad-name">Remi Coker</div><div class="grad-role">Design</div></div>
+    <div class="grad-card"><div class="grad-avatar">NA</div><div class="grad-name">Ngozi Achi</div><div class="grad-role">Policy</div></div>
+    <div class="grad-card"><div class="grad-avatar">FO</div><div class="grad-name">Femi Oloja</div><div class="grad-role">Business Dev</div></div>
+  </div>
+  <div class="cohort-badge">✦ Cohort 1 — Class of 2024 ✦</div>
+</section>
+
+<!-- LMS -->
+<section id="lms">
+  <div class="lms-header">
+    <div>
+      <div class="section-tag">Resource Library</div>
+      <h2 class="section-h2">Session<br><em>Recordings</em></h2>
+      <p class="section-desc">Every live session — captured and available exclusively to enrolled members of The Gideon's Army.</p>
+    </div>
+    <div class="lms-badge">Members Only Access</div>
+  </div>
+  <div class="sessions-grid">
+    <div class="session-card" onclick="openModal('S01','Identity Is Your Strategy','How to build an authentic professional identity that sets you apart — before you even say a word.')">
+      <div class="session-thumb">
+        <div class="play-btn">▶</div>
+        <div class="session-duration">48:32</div>
+      </div>
+      <div class="session-meta">
+        <div class="session-num">Session 01 · Month 1</div>
+        <div class="session-title">Identity Is Your Strategy</div>
+        <div class="session-desc">Build an authentic professional identity that sets you apart before you say a word.</div>
+      </div>
+    </div>
+    <div class="session-card" onclick="openModal('S02','The Career Map Nobody Gave You','A framework for reading the invisible landscape of your industry and positioning yourself strategically.')">
+      <div class="session-thumb">
+        <div class="play-btn">▶</div>
+        <div class="session-duration">55:14</div>
+      </div>
+      <div class="session-meta">
+        <div class="session-num">Session 02 · Month 1</div>
+        <div class="session-title">The Career Map Nobody Gave You</div>
+        <div class="session-desc">Read the invisible landscape of your industry and position strategically.</div>
+      </div>
+    </div>
+    <div class="session-card" onclick="openModal('S03','Influence Without Authority','How to lead, persuade, and build trust — even when you don\'t have the title yet.')">
+      <div class="session-thumb">
+        <div class="play-btn">▶</div>
+        <div class="session-duration">61:45</div>
+      </div>
+      <div class="session-meta">
+        <div class="session-num">Session 03 · Month 2</div>
+        <div class="session-title">Influence Without Authority</div>
+        <div class="session-desc">Lead, persuade, and build trust — even without the title.</div>
+      </div>
+    </div>
+    <div class="session-card" onclick="openModal('S04','Negotiation as a Life Skill','Salary, opportunities, partnerships — how to negotiate when the stakes are real.')">
+      <div class="session-thumb">
+        <div class="play-btn">▶</div>
+        <div class="session-duration">43:22</div>
+      </div>
+      <div class="session-meta">
+        <div class="session-num">Session 04 · Month 2</div>
+        <div class="session-title">Negotiation as a Life Skill</div>
+        <div class="session-desc">Salary, opportunities, partnerships — negotiate when the stakes are real.</div>
+      </div>
+    </div>
+    <div class="session-card" onclick="openModal('S05','Building in Africa','The mindset shift required to build businesses and careers that endure in the African context.')">
+      <div class="session-thumb">
+        <div class="play-btn">▶</div>
+        <div class="session-duration">67:08</div>
+      </div>
+      <div class="session-meta">
+        <div class="session-num">Session 05 · Month 2</div>
+        <div class="session-title">Building in Africa</div>
+        <div class="session-desc">The mindset shift for careers and businesses that endure in the African context.</div>
+      </div>
+    </div>
+    <div class="session-card" onclick="openModal('S06','Your 90-Day Launch Plan','Graduation session: craft your personal post-programme action plan and execute with clarity.')">
+      <div class="session-thumb">
+        <div class="play-btn">▶</div>
+        <div class="session-duration">72:30</div>
+      </div>
+      <div class="session-meta">
+        <div class="session-num">Session 06 · Month 3</div>
+        <div class="session-title">Your 90-Day Launch Plan</div>
+        <div class="session-desc">Graduation session: craft your action plan and execute with clarity.</div>
+      </div>
+    </div>
+  </div>
+  <div class="lms-note">
+    <strong>🔒 Full access is exclusive to enrolled members.</strong> When you join The Gideon's Army Cohort 2, you get access to all recordings from both cohorts, live session links, and the WhatsApp accountability community. Recordings are added within 24hrs of each session going live.
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<section id="join">
+  <div class="join-inner">
+    <div class="join-icon">💬</div>
+    <div class="section-tag">Community</div>
+    <h2 class="section-h2">Join the<br><em>conversation.</em></h2>
+    <p class="section-desc" style="margin: 0 auto;">Our WhatsApp community is where the real work happens between sessions — resources, wins, challenges, and the kind of conversations that actually move the needle. Free to join while applications are open.</p>
+    <a class="wa-btn" href="https://wa.me/2348000000000?text=Hi%20Gideon!%20I%27d%20like%20to%20join%20Gideon%27s%20Army%20community." target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Join the WhatsApp Community
+    </a>
+    <div class="wa-note">Free while Cohort 2 applications are open · No spam · Real conversations only</div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="book-cover-wrap">
+    <div class="book-cover">
+      <div class="book-cover-spine"></div>
+      <div class="book-cover-tag">New Release · May 2026</div>
+      <div class="book-cover-title">MIS<br>FIT</div>
+      <div class="book-cover-sub">A book for those who never quite belonged</div>
+      <div class="book-cover-author">Gideon Yusuf</div>
+    </div>
+    <div class="book-badge-wrap">
+      <div class="book-badge-text">Out<br>Now!</div>
+    </div>
+  </div>
+  <div class="book-content">
+    <div class="section-tag">The Book · By Gideon Yusuf</div>
+    <h2 class="section-h2">You were never<br>the problem.<br><em>You were the point.</em></h2>
+    <div class="book-quote">"Every misfit who ever changed the world did so not in spite of how different they were — but precisely because of it."</div>
+    <p class="book-desc">
+      <em>MISFIT</em> is for the young professional who has always felt like they were built differently — too ambitious for their current room, too unconventional for the traditional path, too much for people who haven't seen what you're capable of yet. This book gives you the language, the framework, and the permission to stop apologising for your edge and start building with it.
+    </p>
+    <div class="book-actions">
+      <a class="btn-book" href="#" target="_blank">📖 Get Your Copy →</a>
+      <a class="btn-book-ghost" href="#" target="_blank">Read a Free Chapter</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section id="partnerships">
+  <div class="partnerships-intro">
+    <div class="section-tag">Partner With Us</div>
+    <h2 class="section-h2">Invest in the next<br>generation of <em>leaders.</em></h2>
+    <p class="section-desc" style="margin: 0 auto;">The Gideon's Army is more than a mentorship — it's a pipeline of high-potential young professionals across Nigeria. If your brand, organisation, or foundation cares about talent development, let's build something together.</p>
+  </div>
+  <div class="partner-tiers">
+    <div class="partner-tier">
+      <div class="tier-icon">🌱</div>
+      <div class="tier-name">Tier 01</div>
+      <div class="tier-title">Community<br>Partner</div>
+      <ul class="tier-perks">
+        <li>Brand mention in all programme communications</li>
+        <li>Logo placement on the website</li>
+        <li>1 guest speaker slot per cohort</li>
+        <li>Access to cohort community for announcements</li>
+      </ul>
+      <a class="tier-cta" href="mailto:hello@gideonyusuf.com?subject=Community Partner Inquiry">Express Interest</a>
+    </div>
+    <div class="partner-tier featured">
+      <div class="tier-badge">Most Popular</div>
+      <div class="tier-icon">🚀</div>
+      <div class="tier-name">Tier 02</div>
+      <div class="tier-title">Cohort<br>Sponsor</div>
+      <ul class="tier-perks">
+        <li>Everything in Community Partner</li>
+        <li>Named sponsorship of a full cohort</li>
+        <li>Co-branded session or workshop</li>
+        <li>First access to top graduates for hiring</li>
+        <li>Feature in graduation ceremony</li>
+      </ul>
+      <a class="tier-cta" href="mailto:hello@gideonyusuf.com?subject=Cohort Sponsor Inquiry">Become a Sponsor</a>
+    </div>
+    <div class="partner-tier">
+      <div class="tier-icon">🤝</div>
+      <div class="tier-name">Tier 03</div>
+      <div class="tier-title">Strategic<br>Partner</div>
+      <ul class="tier-perks">
+        <li>Everything in Cohort Sponsor</li>
+        <li>Custom programme integration or co-creation</li>
+        <li>Dedicated talent pipeline access</li>
+        <li>Joint events and thought leadership</li>
+        <li>Long-term multi-cohort partnership</li>
+      </ul>
+      <a class="tier-cta" href="mailto:hello@gideonyusuf.com?subject=Strategic Partner Inquiry">Let's Talk</a>
+    </div>
+  </div>
+  <p class="partner-note">Not sure which tier fits? Reach out directly at <a href="mailto:hello@gideonyusuf.com">hello@gideonyusuf.com</a> and we'll figure it out together. Custom partnership structures are welcome.</p>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+  <div>
+    <div class="section-tag">Applications Open</div>
+    <h2 class="section-h2">Apply for<br><em>Cohort 2</em></h2>
+    <p class="section-desc">This isn't for everyone — and that's intentional. We're looking for people who are hungry, coachable, and committed to showing up fully for 90 days.</p>
+    <div class="apply-info" style="margin-top: 2.5rem;">
+      <div class="info-block">
+        <div class="info-block-title">Programme Details</div>
+        <ul class="info-list">
+          <li>Duration: 3 months (July – September 2025)</li>
+          <li>Format: Bi-weekly live sessions via Zoom</li>
+          <li>Access: WhatsApp community + session recordings</li>
+          <li>Cohort size: Limited to 20 members</li>
+          <li>Audience: Young professionals (1–7 years experience)</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <div class="info-block-title">Who Should Apply</div>
+        <ul class="info-list">
+          <li>You feel stuck or unclear on your career direction</li>
+          <li>You want to build influence and visibility in your field</li>
+          <li>You're ready to be challenged and held accountable</li>
+          <li>You're coachable and open to honest feedback</li>
+          <li>You can commit to every session and do the work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div>
+    <form class="apply-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" type="text" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number (WhatsApp)</label>
+        <input class="form-input" type="tel" placeholder="+234 800 000 0000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Current Role & Industry</label>
+        <input class="form-input" type="text" placeholder="e.g. Marketing Analyst · FMCG" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Years of Professional Experience</label>
+        <select class="form-select">
+          <option>Less than 1 year</option>
+          <option>1 – 3 years</option>
+          <option>3 – 5 years</option>
+          <option>5 – 7 years</option>
+          <option>7+ years</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Why do you want to join The Gideon's Army?</label>
+        <textarea class="form-textarea" placeholder="Tell us what you're hoping to get out of this programme and what makes you the right fit..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How did you hear about us?</label>
+        <select class="form-select">
+          <option>LinkedIn</option>
+          <option>Instagram</option>
+          <option>WhatsApp</option>
+          <option>A friend or colleague</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button class="submit-btn" type="submit">Submit Application →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Gideon's Army</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#curriculum">Programme</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#partnerships">Partner</a></li>
+    <li><a href="#apply">Apply</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Gideon Yusuf · All rights reserved.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">✕</button>
+    <div class="modal-title" id="modal-title">Session Title</div>
+    <div class="modal-sub" id="modal-sub">Session description goes here</div>
+    <div class="modal-player">
+      <div class="modal-player-icon">🎬</div>
+      <div><strong style="color: var(--gold);">Members-only content</strong></div>
+      <div>Recording available to enrolled Cohort 2 members.<br>Apply below to get access to all sessions.</div>
+    </div>
+    <div class="modal-note">All recordings are hosted in the members portal and delivered to your email upon enrolment. Sessions are also accessible via the WhatsApp community link.</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Application received! We'll be in touch soon.</div>
+
+<script>
+  function openModal(id, title, desc) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-sub').textContent = desc;
+    document.getElementById('modal').classList.add('active');
+  }
+  function closeModal(e) {
+    if (e.target.id === 'modal') document.getElementById('modal').classList.remove('active');
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    e.target.reset();
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.month-block, .grad-card, .session-card, .info-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
